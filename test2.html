@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="https://pl29040807.profitablecpmratenetwork.com/32/ee/fa/32eefa8e7da19d5172f58005fd82fcd1.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlixMovies - Home of Movies</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+    /* Base Styles */
+    body { background: #0b0b0b; color: white; font-family: sans-serif; margin: 0; overflow-x: hidden; }
+    header { background: #1a1a1a; padding: 15px; text-align: center; border-bottom: 2px solid #ff0055; }
+    .logo { font-size: 24px; font-weight: bold; color: #ff0055; letter-spacing: 1px; }
+
+    /* Search Bar */
+    .search-wrapper { background: #111; padding: 20px 10px; text-align: center; }
+    #searchInput { 
+        width: 85%; max-width: 600px; padding: 12px 20px; 
+        border-radius: 25px; border: 2px solid #333; 
+        background: #1a1a1a; color: white; outline: none; font-size: 15px;
+    }
+
+    /* Trending Section */
+    .section-title { padding: 15px 15px 5px 15px; font-size: 18px; font-weight: bold; color: #ff0055; }
+    .trending-wrapper {
+        display: flex; overflow-x: auto; scroll-behavior: smooth; gap: 10px; padding: 10px 15px;
+        -webkit-overflow-scrolling: touch;
+    }
+    .trending-wrapper::-webkit-scrollbar { display: none; }
+    .trending-card { flex: 0 0 130px; background: #1a1a1a; border-radius: 10px; overflow: hidden; text-decoration: none; color: white; }
+    .trending-card img { width: 100%; height: 180px; object-fit: cover; }
+
+    /* Category Bar */
+    .category-bar { 
+        display: flex; overflow-x: auto; white-space: nowrap; 
+        gap: 8px; padding: 12px; background: #151515;
+    }
+    .category-bar::-webkit-scrollbar { display: none; }
+    .category-bar .btn { 
+        flex: 0 0 auto; background: #252525; color: #bbb; border: none; 
+        padding: 8px 16px; border-radius: 20px; font-size: 13px;
+    }
+    .category-bar .btn.active { background: #ff0055; color: white; }
+
+/* Movies Grid aur Card Styling */
+.movies-grid-wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); /* Card size ko balance karne ke liye */
+    gap: 20px;
+    padding: 20px;
+}
+
+.movie-card {
+    background: #1a1a1a;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.movie-card:hover {
+    transform: translateY(-5px); /* Hover par thoda upar uthega */
+}
+
+.movie-card img {
+    width: 100%;
+    height: 280px; /* Poster ki height badha di gayi hai */
+    object-fit: cover; /* Image khrab nahi hogi, fit rahegi */
+    display: block;
+}
+
+.movie-card h3 {
+    font-size: 14px;
+    padding: 10px;
+    margin: 0;
+    text-align: center;
+    color: #efefef;
+    font-weight: 500;
+}
+
+/* Mobile Screens ke liye adjustment */
+@media (max-width: 480px) { 
+    .movies-grid-wrapper { 
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 12px; 
+        padding: 10px; 
+    }
+    .movie-card img { 
+        height: 250px; /* Mobile par bhi poster bada dikhega */
+    }
+    .movie-card h3 { 
+        font-size: 13px; 
+    }
+}
+
+    /* Pagination Style */
+    .pagination-container { 
+        display: flex; align-items: center; justify-content: center; 
+        gap: 20px; padding: 40px 10px; background: #0b0b0b;
+    }
+    .pg-btn { 
+        background: #ff0055; color: white; border: none; 
+        width: 45px; height: 45px; display: flex; 
+        align-items: center; justify-content: center; cursor: pointer; 
+        font-size: 20px; font-weight: bold;
+    }
+    .pg-btn:disabled { background: #333; cursor: not-allowed; opacity: 0.5; }
+    #pageNumber { color: white; font-size: 22px; font-weight: 500; letter-spacing: 2px; }
+
+    /* Ad Containers */
+    .leaderboard-ad, .ad-wrapper {
+        display: flex; justify-content: center; align-items: center; 
+        margin: 20px auto; width: 100%; overflow: hidden;
+    }
+    .ad-wrapper { max-width: 468px; }
+    .leaderboard-ad { max-width: 728px; }
+
+    .navbar a { color: #fff; margin-left: 15px; text-decoration: none; font-size: 14px; transition: 0.3s; }
+    .navbar a:hover { color: red; }
+    </style>
+</head>
+<body onclick="triggerPopAd()">
+
+<header class="main-header">
+  <div class="logo">🎬 FlixNova</div>
+<div class="navbar">
+  <a href="index.html" target="_blank">🏠 Home</a> |
+  <a href="about.html" target="_blank">ℹ️ About</a> |
+  <a href="contact.html" target="_blank">📩 Contact</a> |
+  <a href="disclaimer.html" target="_blank">⚠️ Disclaimer</a>
+</div>
+</header>
+
+<div class="ad-wrapper">
+    <script>
+    atOptions = {
+        'key' : '1fc1cf7710d2fddc388ad8801b586241',
+        'format' : 'iframe',
+        'height' : 60,
+        'width' : 468,
+        'params' : {}
+    };
+    </script>
+    <script src="https://www.highperformanceformat.com/1fc1cf7710d2fddc388ad8801b586241/invoke.js"></script>
+</div>
+
+
+
+
+
+<div class="search-wrapper">
+    <input type="text" id="searchInput" placeholder="Search Movies, Series, Categories...">
+</div>
+
+<div class="section-title">🔥 Trending Now</div>
+<div class="trending-container">
+    <div class="trending-wrapper" id="trendingWrapper">
+        <a href="hollywoodmovie45.html" class="trending-card">
+            <img src="https://media.themoviedb.org/t/p/w600_and_h900_face/sTPUg3XtdcKRAS5Vwsi1GYPFhNZ.jpg" alt="Dolly">
+            <div class="trending-info"><h4>Dolly (2026)</h4></div>
+        </a>
+        <a href="hollywoodmovie46.html" class="trending-card">
+            <img src="https://media.themoviedb.org/t/p/w600_and_h900_face/tVvpFIoteRHNnoZMhdnwIVwJpCA.jpg" alt="Crime 101">
+            <div class="trending-info"><h4>Crime 101 (2026)</h4></div>
+        </a>
+    </div>
+</div>
+
+<div class="category-bar">
+    <button class="btn active" data-category="all">All</button>
+    <button class="btn" data-category="action">Action</button>
+    <button class="btn" data-category="horror">Horror</button>
+    <button class="btn" data-category="comedy">Comedy</button>
+    <button class="btn" data-category="bollywood">Bollywood</button>
+    <button class="btn" data-category="hollywood">Hollywood</button>
+    <button class="btn" data-category="hindi">Hindi Dubbed</button>
+    <button class="btn" data-category="sci-fi">Sci-Fi</button>
+</div>
+
+<p id="noResult" style="text-align: center; display: none;">❌ No Movie Found</p>
+<div class="movies-grid-wrapper" id="movieGrid">
+
+<div class="movie-card" data-category="Action, Thriller, and Crime/bollywood/hindi">
+    <a href="bollywoodmovie59.html">
+        <img src="https://media.themoviedb.org/t/p/w600_and_h900_face/4CVPyT10Cvw9BCgWNKXiRcXntuc.jpg" alt="Gangs 2" loading="lazy"></a>
+    <h3> Gangs of Wasseypur - Part 2 (2012) Hindi </h3>
+</div>
+
+<div class="movie-card" data-category="Action, Thriller, and Crime/bollywood/hindi">
+    <a href="bollywoodmovie58.html">
+        <img src="https://media.themoviedb.org/t/p/w600_and_h900_face/xAy208Znkingmfnb5ZbULwLyIwW.jpg" alt="Gangs 1" loading="lazy"></a>
+    <h3> Gangs of Wasseypur - Part 1 (2012) Hindi </h3>
+</div>
+
+<div class="movie-card" data-category="action/crime/drama">
+  <a href="bm1.html">
+     <img src="https://m.media-amazon.com/images/M/MV5BZWZkMGJjYmQtODE4NC00NjgyLTg4OWYtOTdjYjM1ODY2ODQ0XkEyXkFqcGc@._V1_QL75_UX244.5_.jpg" alt="Ghayal" loading="lazy"></a>
+  <h3> Ghayal (1990) Hindi 480p & 720p </h3>
+</div>
+
+</div>
+
+<div class="pagination-container">
+    <button id="prevBtn" class="pg-btn">❮</button>
+    <span id="pageNumber">1 / 1</span>
+    <button id="nextBtn" class="pg-btn">❯</button>
+</div>
+
+<script>
+const adDirectLink = "https://www.profitablecpmratenetwork.com/uamp8fi8iv?key=65630be6c331cff47a8aac0dd30a39ae"; 
+const cardsPerPage = 30; 
+let currentPage = 1;
+let currentCategory = 'all';
+let allCards = [];
+
+// POP AD COUNTER LOGIC
+let adCount = 0; 
+let adCooldown = false;
+
+function triggerPopAd() {
+    // Agar cooldown nahi hai aur click count 2 se kam hai
+    if (!adCooldown && adCount < 2) {
+        window.open(adDirectLink, '_blank');
+        adCount++;
+        
+        // Har click ke baad thoda sa gap (5 seconds)
+        adCooldown = true;
+        setTimeout(() => { 
+            adCooldown = false; 
+            // Agar 2 clicks ho chuke hain, toh 60 sec baad reset hoga
+            if(adCount >= 2) {
+                setTimeout(() => { adCount = 0; }, 60000); 
+            }
+        }, 5000); 
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    allCards = Array.from(document.querySelectorAll('.movie-card'));
+    updateUI();
+
+    document.getElementById('searchInput').addEventListener('input', () => {
+        currentPage = 1;
+        updateUI();
+    });
+
+    document.querySelectorAll('.category-bar .btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelector('.btn.active').classList.remove('active');
+            this.classList.add('active');
+            currentCategory = this.dataset.category.toLowerCase();
+            currentPage = 1;
+            updateUI();
+        });
+    });
+});
+
+function getFilteredCards() {
+    const searchVal = document.getElementById('searchInput').value.toLowerCase().trim();
+    return allCards.filter(c => {
+        const title = c.querySelector('h3').textContent.toLowerCase();
+        const category = c.dataset.category ? c.dataset.category.toLowerCase() : 'all';
+        return (title.includes(searchVal) && (currentCategory === 'all' || category.includes(currentCategory)));
+    });
+}
+
+function updateUI() {
+    const filtered = getFilteredCards();
+    const totalPages = Math.ceil(filtered.length / cardsPerPage) || 1;
+    allCards.forEach(c => c.style.display = 'none');
+    const start = (currentPage - 1) * cardsPerPage;
+    const end = start + cardsPerPage;
+    filtered.slice(start, end).forEach(c => c.style.display = 'block');
+    document.getElementById('noResult').style.display = filtered.length === 0 ? 'block' : 'none';
+    document.getElementById('pageNumber').innerText = `${currentPage} / ${totalPages}`;
+}
+</script>
+
+<div class="leaderboard-ad">
+    <script>
+    atOptions = {
+        'key' : 'a23c20191179565ef9d1ff916583d651',
+        'format' : 'iframe',
+        'height' : 90,
+        'width' : 728,
+        'params' : {}
+    };
+    </script>
+    <script src="https://www.highperformanceformat.com/a23c20191179565ef9d1ff916583d651/invoke.js"></script>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Download Hub</title>
+
+    <style>
+        :root { --accent:#00bcd4; --bg:#0f0f0f; --card:#1e1e1e; --sub:#2a2a2a; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+        body {
+            margin:0;
+            font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background:var(--bg);
+            color:white;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width:900px;
+            margin:15px auto;
+            padding:15px;
+            background:var(--card);
+            border-radius:12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .movie-box { display:flex; flex-wrap:wrap; gap:15px; }
+
+        .poster {
+            width:260px;
+            aspect-ratio:2/3;
+            border-radius:10px;
+            object-fit:cover;
+            border: 1px solid #333;
+        }
+
+        .details {
+            flex:1;
+            background:var(--sub);
+            padding:15px;
+            border-radius:10px;
+            font-size: 14px;
+        }
+
+        h1 { color:var(--accent); margin: 0 0 10px 0; font-size: 24px; }
+        h3 { border-left: 3px solid var(--accent); padding-left: 10px; margin: 25px 0 12px 0; font-size: 18px; color: #eee; }
+
+        .trailer-section { max-width: 750px; margin: 20px auto; display: none; }
+
+        .player-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            background: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #333;
+        }
+
+        #player {
+            position: absolute;
+            top: -55px; 
+            left: 0;
+            width: 100%;
+            height: calc(100% + 110px);
+            z-index: 1;
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            cursor: pointer;
+        }
+
+        .video-overlay::before {
+            content: "";
+            position: absolute;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+        }
+
+        .play-btn {
+            width: 70px; height: 70px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 11;
+            border: 3px solid white;
+        }
+
+        .ss-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+        .ss-grid img { width: 100%; border-radius: 6px; border: 1px solid #444; }
+
+        .download-section { text-align:center; margin-top:20px; padding:15px; background:var(--sub); border-radius:10px; }
+        
+        .download-btn { 
+            display:inline-block; 
+            margin:5px; 
+            padding:12px 22px; 
+            background:var(--accent); 
+            color:#030576; 
+            text-decoration:none; 
+            border-radius:8px; 
+            font-weight: bold; 
+            font-size: 15px; 
+            cursor: pointer;
+            border: none;
+            transition: 0.3s;
+        }
+        
+        .size-text { display:block; font-size: 11px; color: #0e0e60; font-weight: bold; margin-top: 4px;}
+
+        /* Banner Ad Container Styling */
+        .ad-slot-center {
+            margin: 20px auto;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        @media (max-width: 600px) {
+            .ss-grid { grid-template-columns: repeat(2, 1fr); }
+            .poster { width: 100%; }
+            .movie-box { flex-direction: column; }
+            .download-btn { width: 45%; padding: 15px 10px; font-size: 14px; }
+            .ad-slot-center iframe { transform: scale(0.8); }
+        }
+
+        .navbar { padding: 10px; text-align: center; background: #1a1a1a; margin-bottom: 10px;}
+        .navbar a { color: #fff; margin: 0 10px; text-decoration: none; font-size: 14px; transition: 0.3s; }
+        .navbar a:hover { color: var(--accent); }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+  <a href="index.html">🏠 Home</a> |
+  <a href="about.html">ℹ️ About</a> |
+  <a href="contact.html">📩 Contact</a> |
+  <a href="disclaimer.html">⚠️ Disclaimer</a>
+</div>
+
+<div class="ad-slot-center">
+    <script type="text/javascript">
+        atOptions = {
+            'key' : '1fc1cf7710d2fddc388ad8801b586241',
+            'format' : 'iframe',
+            'height' : 60,
+            'width' : 468,
+            'params' : {}
+        };
+    </script>
+    <script type="text/javascript" src="https://www.highperformanceformat.com/1fc1cf7710d2fddc388ad8801b586241/invoke.js"></script>
+</div>
+
+<div class="container">
+    <p id="loading" style="text-align:center; color:#999; padding:20px;">Fetching Cinematic Data...</p>
+
+    <div class="movie-box" id="content-box" style="display:none;">
+        <img class="poster" id="poster" alt="Movie Poster">
+        <div class="details">
+            <h1 id="title"></h1>
+            <p><strong>⭐ Rating:</strong> <span id="rating"></span></p>
+            <p><strong>📅 Release Date:</strong> <span id="rel-date"></span></p>
+            <p><strong>Genre:</strong> <span id="genre"></span></p>
+            <p><strong>Language:</strong> <span id="lang"></span></p>
+            <p><strong>Subtitle:</strong> <span id="lang"></span> Yes (English)</p>
+            <p><strong>Quality:</strong> <span id="quality"></span></p>
+            <p><strong>Duration:</strong> <span id="duration"></span></p>
+            <p><strong>Story:</strong><br><span id="plot" style="color:#ccc; line-height:1.5;"></span></p>
+        </div>
+    </div>
+
+    <div class="ad-slot-center">
+        <script type="text/javascript">
+            atOptions = {
+                'key' : 'a23c20191179565ef9d1ff916583d651',
+                'format' : 'iframe',
+                'height' : 90,
+                'width' : 728,
+                'params' : {}
+            };
+        </script>
+        <script type="text/javascript" src="https://www.highperformanceformat.com/a23c20191179565ef9d1ff916583d651/invoke.js"></script>
+    </div>
+
+    <div class="trailer-section" id="trailer-section">
+        <h3>Official Trailer</h3>
+        <div class="player-wrapper">
+            <div class="video-overlay" id="video-overlay" onclick="playTrailer()">
+                <div class="play-btn"></div>
+            </div>
+            <div id="player"></div> 
+        </div>
+    </div>
+
+    <div class="download-section" id="dl-section" style="display:none;">
+        <h3>Download Links</h3>
+        <div id="download-buttons"></div>
+    </div>
+
+    <div class="screenshots" id="ss-section" style="display:none;">
+        <h3>Screenshots</h3>
+        <div class="ss-grid" id="screens"></div>
+    </div>
+</div>
+
+<div class="ad-slot-center">
+    <script type="text/javascript">
+        atOptions = {
+            'key' : 'a23c20191179565ef9d1ff916583d651',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+    <script type="text/javascript" src="https://www.highperformanceformat.com/a23c20191179565ef9d1ff916583d651/invoke.js"></script>
+</div>
+
+<script>
+const API_KEY = "ee08ccfff7200834fd2ac18bdd8fd552"; 
+const MOVIE = "The Dark Knight Rises";
+const YEAR = "2012";
+const POP_AD_LINK = "https://www.highrevenuenetwork.com/your-ad-link"; 
+
+const FILE = {
+    lang: "Dual Audio (Hindi-English)",
+    quality: "480p | 720p HEVC | 720p | 1080p | 60FPS 1080p | 4K 2160p",
+    // Keys must match exactly between links and sizes
+    links: { 
+        "480p": "https://vcloud.zip/optin9oqo5o30h3",
+        "720p_HEVC": "https://vcloud.zip/qauuuqacq2wc8ry",
+        "720p": "https://vcloud.zip/vqgv2uh-zg12zu-",
+        "1080p": "https://vcloud.zip/sdo8fj2gr2jjsju",
+        "1080p_60FPS": "https://vcloud.zip/b2bffiho1zzoi-j",
+        "2160p_4K": "https://vcloud.zip/tcxf-uc8wfv55uq"
+    },
+    sizes: { 
+        "480p": "500MB",
+        "720p_HEVC": "850MB", 
+        "720p": "1.7GB", 
+        "1080p": "3.5GB",
+        "1080p_60FPS": "14GB",
+        "2160p_4K": "18GB" 
+    }
+};
+
+let trailerID = ""; 
+let player = null; 
+let downloadClickCount = 0; // Download counter
+
+function startDownload(btn, url) {
+    downloadClickCount++;
+
+    if (downloadClickCount <= 2) {
+        // Pehle 2 clicks par Pop-up Ad
+        window.open(POP_AD_LINK, '_blank');
+        const oldText = btn.innerHTML;
+        btn.innerHTML = "Verifying...";
+        setTimeout(() => { btn.innerHTML = oldText; }, 1000);
+    } 
+    else {
+        // Teesre click par link
+        const originalContent = btn.innerHTML;
+        btn.innerHTML = "Opening...";
+        btn.disabled = true;
+
+        setTimeout(() => {
+            btn.innerHTML = originalContent;
+            btn.disabled = false;
+            const win = window.open(url, '_blank');
+            if (!win) { window.location.href = url; }
+            downloadClickCount = 0; 
+        }, 800);
+    }
+}
+
+// YouTube API
+var tag = document.createElement('script');
+tag.src = "https://www.youtube.com/iframe_api";
+var firstScriptTag = document.getElementsByTagName('script')[0];
+firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+function playTrailer() {
+    if(!trailerID) return;
+    window.open(POP_AD_LINK, '_blank'); // Trailer click par bhi ad
+    document.getElementById("video-overlay").style.display = "none";
+    player = new YT.Player('player', {
+        height: '100%', width: '100%', videoId: trailerID,
+        playerVars: { 'autoplay': 1, 'controls': 1, 'modestbranding': 1, 'rel': 0 }
+    });
+}
+
+function runtime(m) { return !m ? "N/A" : Math.floor(m/60) + "h " + (m%60) + "m"; }
+
+async function load() {
+    try {
+        let search = await fetch(`https://api.themoviedb.org/3/search/movie?api_key=${API_KEY}&query=${encodeURIComponent(MOVIE)}&primary_release_year=${YEAR}`);
+        let data = await search.json();
+        if(!data.results.length) { document.getElementById("loading").innerText = "Not Found ❌"; return; }
+        let res = await fetch(`https://api.themoviedb.org/3/movie/${data.results[0].id}?api_key=${API_KEY}&append_to_response=images,videos`);
+        let m = await res.json();
+        
+        document.getElementById("loading").style.display = "none";
+        document.getElementById("content-box").style.display = "flex";
+        document.getElementById("dl-section").style.display = "block";
+        document.getElementById("title").innerText = m.title + " (" + m.release_date.slice(0,4) + ")";
+        document.getElementById("rel-date").innerText = m.release_date;
+        document.getElementById("poster").src = "https://image.tmdb.org/t/p/w500" + m.poster_path;
+        document.getElementById("rating").innerText = m.vote_average.toFixed(1) + "/10";
+        document.getElementById("genre").innerText = m.genres.map(g => g.name).join(", ");
+        document.getElementById("plot").innerText = m.overview;
+        document.getElementById("duration").innerText = runtime(m.runtime);
+        document.getElementById("lang").innerText = FILE.lang;
+        document.getElementById("quality").innerText = FILE.quality;
+
+        const db = document.getElementById("download-buttons");
+        db.innerHTML = "";
+        Object.keys(FILE.links).forEach(q => {
+            db.innerHTML += `<button onclick="startDownload(this, '${FILE.links[q]}')" class="download-btn">${q.replace("p","")}p<br><span class='size-text'>${FILE.sizes[q]}</span></button>`;
+        });
+
+        if(m.videos && m.videos.results.length > 0) {
+            let trailer = m.videos.results.find(v => v.type === 'Trailer') || m.videos.results[0];
+            if(trailer) {
+                trailerID = trailer.key;
+                document.getElementById("trailer-section").style.display = "block";
+                if(m.backdrop_path) document.getElementById("video-overlay").style.backgroundImage = `url('https://image.tmdb.org/t/p/w1280${m.backdrop_path}')`;
+            }
+        }
+
+        if(m.images && m.images.backdrops.length > 0) {
+            document.getElementById("ss-section").style.display = "block";
+            const ssContainer = document.getElementById("screens");
+            m.images.backdrops.slice(0, 4).forEach(img => {
+                let i = document.createElement("img");
+                i.src = "https://image.tmdb.org/t/p/w500" + img.file_path;
+                ssContainer.appendChild(i);
+            });
+        }
+    } catch(e) { document.getElementById("loading").innerText = "Error ❌"; }
+}
+load();
+</script>
+
+</body>
+</html>
